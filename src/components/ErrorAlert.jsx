@@ -1,3 +1,4 @@
+//src/components/ErrorAlert.jsx
 
 export default function ErrorAlert({ error }) {
 

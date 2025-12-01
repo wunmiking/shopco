@@ -1,9 +1,12 @@
-import { getAllProducts } from "@/api/products";
+import { getFashionProducts } from "@/api/products";
 import ErrorAlert from "@/components/ErrorAlert";
 import { SuspenseUI } from "@/components/SuspenseUI";
 import { useEffect, useState } from "react";
 import { Link } from "react-router";
 import useMetaArgs from "@/hooks/useMeta";
+import ReviewsSection from "@/components/ReviewsSection";
+import ProductCard from "@/components/ProductCard";
+import ViewAll from "@/components/ViewAll";
 
 /**
  * Home / Landing page component
@@ -25,10 +28,10 @@ export default function Home() {
   useEffect(() => {
     let mounted = true;
 
-    async function fetchProducts() {
+    async function fetchData() {
       try {
-        const data = await getAllProducts(50);
-        if (mounted) setProducts(data.products); // DummyJSON returns { products: [...] }
+        const data = await getFashionProducts(5);
+        if (mounted) setProducts(data);
       } catch (err) {
         if (mounted) setError(err.message || "Failed to load products");
       } finally {
@@ -36,7 +39,7 @@ export default function Home() {
       }
     }
 
-    fetchProducts();
+    fetchData();
     return () => {
       mounted = false;
     };
@@ -52,79 +55,106 @@ export default function Home() {
         <SuspenseUI />
       ) : (
         <>
-          <div>
-            <div className="container mx-auto space-y-12">
-              {/* HERO */}
-              <section className="grid grid-cols-1 lg:grid-cols-2">
-                <div className="space-y-3">
-                  <h1 className="text-4xl md:text-7xl text font-extrabold leading-tight">
-                    FIND CLOTHES THAT MATCHES YOUR STYLE
-                  </h1>
-                  <p className="text-[16px] text-zinc-600 max-w-xl">
-                    Browse through our diverse range of meticulously crafted
-                    garments, designed to bring out your individuality and cater
-                    to your sense of style.
-                  </p>
-                  <div className="flex gap-4">
-                    <Link
-                      to="/shop"
-                      className="bg-black text-white px-6 py-3 rounded-full shadow hover:bg-gray-300 hover:text-black w-full md:w-50 text-center"
-                    >
-                      Shop Now
-                    </Link>
-                  </div>
+          <div className="relative">
+            <div className="container mx-auto px-4 md:px-6 lg:px-10 pt-10 md:pt-16 lg:pt-20 pb-0 mb-0">
+  {/* HERO */}
+  <section className="grid grid-cols-1 lg:grid-cols-2 items-center gap-10">
+    {/* Text Column */}
+    <div className="space-y-4 md:space-y-6 lg:space-y-8">
+      <h1 className="text-[45px] md:text-[70px] lg:text-[80px] font-extrabold leading-tight md:max-w-4xl">
+        FIND CLOTHES THAT MATCH YOUR STYLE
+      </h1>
 
-                  <div className="grid md:flex py-6 gap-5 md:gap-16">
-                    <div className="flex flex-row justify-center gap-5 md:gap-18 object-contain">
-                      <div>
-                        <h3 className="text-3xl font-extrabold">200+</h3>
-                        <p>International Brands</p>
-                      </div>
-                      <div>
-                        <h3 className="text-3xl font-extrabold">2,000+</h3>
-                        <p>High-Quality Products</p>
-                      </div>
-                    </div>
-                    <div className="mx-auto justify-center gap-5 object-contain">
-                      <h3 className="text-3xl font-extrabold">30,000+</h3>
-                      <p>Happy Customers</p>
-                    </div>
-                  </div>
-                </div>
+      <p className="text-[13px] md:text-[18px] lg:text-[15px] text-zinc-600 max-w-2xl md:justify-start">
+        Browse through our diverse range of meticulously crafted garments,
+        designed to bring out your individuality and cater to your sense of
+        style.
+      </p>
 
-                <div className="container mx-auto">
-                  <img
-                    src="/hero-image-desktop.svg"
-                    alt=""
-                    className=" h-[70%] w-full"
-                  />
-                  <img
-                    src="/star-vector-hero-image.svg"
-                    alt="big star"
-                    className="absolute right-[230px] top-[140px] hidden md:block"
-                  />
-                  <img
-                    src="/star-vector-hero-image.svg"
-                    alt="little star"
-                    className="absolute right-[600px] top-[320px] w-12 hidden md:block"
-                  />
-                </div>
-              </section>
-            </div>
+      <div className="flex gap-4 md:justify-start">
+        <Link
+          to="/shop"
+          className="bg-black text-white px-6 py-3 rounded-full shadow hover:bg-gray-300 hover:text-black w-full md:w-xs text-center"
+        >
+          Shop Now
+        </Link>
+      </div>
 
-            <div className=" mx-auto bg-black py-10 px-5 font-bold items-center">
-              <div className="md:w-full md:h-full md:flex gap-30 justify-center space-y-10 md:space-y-0">
-                <div className="flex flex-row justify-center gap-5 md:gap-16 object-contain h-6">
-                  <img src="/versace-vector.svg" alt="versace" />
-                  <img src="/zara-vector.svg" alt="zara" />
-                  <img src="/gucci-vector.svg" alt="gucci" />
-                </div>
-                <div className="flex flex-row justify-center gap-5 md:gap-16 object-contain h-6">
-                  <img src="/prada-vector.svg" alt="prada" />
-                  <img src="/calvin-klein-vector.svg" alt="calvin klein" />
-                </div>
-              </div>
-            </div>
+      {/* Stats */}
+      <div className="flex flex-wrap justify-center md:justify-start gap-6 md:gap-10 mt-6">
+        <div className="text-center md:text-left">
+          <h5 className="text-3xl md:text-4xl font-extrabold">200+</h5>
+          <p>International Brands</p>
+        </div>
+        <div className="text-center md:text-left">
+          <h5 className="text-3xl md:text-4xl font-extrabold">2,000+</h5>
+          <p>High-Quality Products</p>
+        </div>
+        <div className="text-center md:text-left">
+          <h5 className="text-3xl md:text-4xl font-extrabold">30,000+</h5>
+          <p>Happy Customers</p>
+        </div>
+      </div>
+    </div>
+
+    {/* Image Column */}
+    <div className="relative flex justify-center">
+      <img
+        src="/hero-image-desktop.svg"
+        alt="hero"
+        className="w-full max-w-3xl object-contain"
+      />
+      <img
+        src="/star-vector-hero-image.svg"
+        alt="big star"
+        className="absolute top-[20%] right-[15%] w-[8%]"
+      />
+      <img
+        src="/star-vector-hero-image.svg"
+        alt="small star"
+        className="absolute top-[50%] left-[5%] w-[5%]"
+      />
+    </div>
+  </section>
+</div>
+
+            <div className="bg-black py-10 px-6 font-bold">
+  <div className="container mx-auto flex flex-wrap justify-center items-center gap-8 md:gap-16 lg:gap-24">
+    {/* Brand Group 1 */}
+    <div className="flex flex-row flex-wrap justify-center gap-8 md:gap-16 lg:gap-24">
+      <img
+        src="/versace-vector.svg"
+        alt="Versace"
+        className="h-5 md:h-8 object-contain"
+      />
+      <img
+        src="/zara-vector.svg"
+        alt="Zara"
+        className="h-5 md:h-8 object-contain"
+      />
+      <img
+        src="/gucci-vector.svg"
+        alt="Gucci"
+        className="h-5 md:h-8 object-contain"
+      />
+    </div>
+
+    {/* Brand Group 2 */}
+    <div className="flex flex-row flex-wrap justify-center gap-8 md:gap-16 lg:gap-24">
+      <img
+        src="/prada-vector.svg"
+        alt="Prada"
+        className="h-5 md:h-8 object-contain"
+      />
+      <img
+        src="/calvin-klein-vector.svg"
+        alt="Calvin Klein"
+        className="h-5 md:h-8 object-contain"
+      />
+    </div>
+  </div>
+</div>
+
 
             <div className="container mx-auto space-y-12">
               {/* NEW ARRIVALS & TOP SELLING TO BE USED TO DISPLAY PRODUCTS FROM API */}
@@ -186,111 +216,68 @@ export default function Home() {
                 </div>
               </section> */}
 
-{/* THE TWO SECTIONS BELOW ARE OUR STAND-INS FOR NEW ARRIVALS AND TOP SELLING */}
-              <section className="justify-center py-10">
-                <h2 className="text-4xl font-extrabold mb-4 text-center">
+              {/* THE TWO SECTIONS BELOW ARE OUR STAND-INS FOR NEW ARRIVALS AND TOP SELLING */}
+              <section id="new-arrivals" className="justify-center py-10">
+                <h2 className="text-3xl md:text-4xl font-extrabold mb-4 text-center">
                   NEW ARRIVALS
                 </h2>
-                <div className="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-4 gap-4">
-                  {[
-                    {
-                      name: "T-shirt with Tape Details",
-                      img: "/t-shirt-with-tape-details.png",
-                    },
-                    { name: "Skinny Fit Jeans", img: "/skinny-fit-jeans.png" },
-                    { name: "Checkered Shirt", img: "/checkered-shirt.png" },
-                    {
-                      name: "Sleeve Striped T-shirt",
-                      img: "/sleeve-striped-t-shirt.png",
-                    },
-                  ].map((c) => (
-                    <Link
-                      key={c.name}
-                      to={`/category/${c.name.toLowerCase()}`}
-                      className="group block p-3 bg-white rounded-lg shadow-sm hover:shadow-md transition"
-                    >
-                      <div className="aspect-square rounded-lg overflow-hidden mb-2">
-                        <img
-                          src={c.img}
-                          alt={c.name}
-                          width={400}
-                          height={400}
-                          className="object-cover group-hover:scale-105 transition-transform duration-300"
-                        />
-                      </div>
-                      <div className="text-center text-sm font-medium">
-                        {c.name}
-                      </div>
-                    </Link>
-                  ))}
-                </div>
+
+
+      {/* Desktop grid / Mobile scroll */}
+      <div className="flex gap-4 overflow-x-auto md:grid md:grid-cols-4 md:gap-6 md:overflow-visible scrollbar-hide">
+        {products.slice(0, 4).map((p) => (
+            <ProductCard
+              key={p.id}
+              id={p.id}
+              name={p.title}
+              img={p.thumbnail ?? p.images?.[0]}
+              price={p.price * 1000}
+              rating={Math.floor(Math.random() * 2) + 4}
+            />
+
+        ))}
+      </div>
+<ViewAll to="/shop/new-arrivals" />
+
               </section>
 
               {/* TOP SELLING */}
-              <section className="justify-center py-10 border-gray-200 border-t-2">
+              <section id="top-selling" className="justify-center py-6 border-gray-200 border-t-2">
                 <h2 className="text-4xl font-extrabold mb-4 text-center">
                   TOP SELLING
                 </h2>
-                <div className="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-4 gap-4">
-                  {[
-                    {
-                      name: "Vertical Striped Shirt",
-                      img: "/vertical-striped-shirt.png",
-                    },
-                    {
-                      name: "Courage Graphic T-shirt",
-                      img: "/courage-graphic-t-shirt.png",
-                    },
-                    {
-                      name: "Loose Fit Bermuda Shorts",
-                      img: "/loose-fit-bermuda-shorts.png",
-                    },
-                    {
-                      name: "Faded Skinny Jeans",
-                      img: "/faded-skinny-jeans.png",
-                    },
-                  ].map((c) => (
-                    <Link
-                      key={c.name}
-                      to={`/category/${c.name.toLowerCase()}`}
-                      className="group block p-3 bg-white rounded-lg shadow-sm hover:shadow-md transition"
-                    >
-                      <div className="aspect-square rounded-lg overflow-hidden mb-2">
-                        <img
-                          src={c.img}
-                          alt={c.name}
-                          width={400}
-                          height={400}
-                          className="object-cover group-hover:scale-105 transition-transform duration-300"
-                        />
-                      </div>
-                      <div className="text-center text-sm font-medium">
-                        {c.name}
-                      </div>
-                    </Link>
-                  ))}
-                </div>
+                <div className="flex gap-4 overflow-x-auto md:grid md:grid-cols-4 md:gap-6 md:overflow-visible scrollbar-hide">
+          {products.slice(8, 12).map((p) => (
+            <ProductCard
+              key={p.id}
+              id={p.id}
+              name={p.title}
+              img={p.thumbnail ?? p.images?.[0]}
+              price={p.price * 1000}
+              rating={Math.floor(Math.random() * 2) + 4}
+            />
+          ))}
+        </div>
+<ViewAll to="/shop/top-selling" />
               </section>
-
-              <section className="container mx-auto px-4 py-12">
-                <div className="bg-gray-100 rounded-2xl p-8">
-                  <h2 className="text-center text-4xl md:text-4xl font-extrabold tracking-tight mb-8">
-                    BROWSE BY DRESS STYLE
-                  </h2>
-
+<ReviewsSection/>
+              <section className="mx-auto max-w-6xl px-4 py-12 mt-8 mb-28 md:mt-16 md:mb-10">
+  <div className="bg-gray-100 rounded-2xl p-6 md:p-8">
+    <h2 className="text-center text-3xl md:text-4xl font-extrabold tracking-tight mb-8">
+      BROWSE BY DRESS STYLE
+    </h2>
                   {/* Grid wrapper: use inline style for desktop template, switch to stacked on small screens */}
                   <div className="w-full h-full">
-                    {/* Mobile-first: stack; md+ apply desktop template via style */}
                     <div className="grid md:grid-cols-3 gap-6">
                       {/* Casual (top-left) */}
                       <Link
                         to="/category/casual"
-                        className="relative col-span-3 md:col-span-2 rounded-xl overflow-hidden shadow-sm"
+                        className="relative col-span-3 md:col-span-1 rounded-xl overflow-hidden shadow-sm"
                       >
                         <img
                           src="/casual-dress-style.png"
                           alt="Casual Dress Style"
-                          className="w-full h-60 md:h-full object-cover"
+                          className="w-full h-60 object-fill"
                         />
                         <div className="absolute left-4 top-4 bg-white/70 px-3 py-2 rounded text-lg font-semibold text-black">
                           Casual
@@ -300,12 +287,12 @@ export default function Home() {
                       {/* Formal (large right area spanning two rows) */}
                       <Link
                         to="/category/formal"
-                        className="relative col-span-3 md:col-span-1 rounded-xl overflow-hidden shadow-sm"
+                        className="relative col-span-3 md:col-span-2 rounded-xl overflow-hidden shadow-sm"
                       >
                         <img
                           src="/formal-dress-style.png"
                           alt="Formal Dress Style"
-                          className="w-full h-60 md:h-full object-cover"
+                          className="w-full h-60 object-fill"
                         />
                         <div className="absolute left-6 top-6 px-4 py-3 rounded text-xl md:text-2xl font-semibold text-black">
                           Formal
@@ -315,12 +302,12 @@ export default function Home() {
                       {/* Party (bottom-left) */}
                       <Link
                         to="/category/party"
-                        className="relative col-span-3 md:col-span-1 rounded-xl overflow-hidden shadow-sm"
+                        className="relative col-span-3 md:col-span-2 rounded-xl overflow-hidden shadow-sm"
                       >
                         <img
                           src="/party-dress-style.png"
                           alt="Party Dress Style"
-                          className="w-full h-60 object-cover"
+                          className="w-full h-60 object-fill"
                         />
                         <div className="absolute left-4 top-4 bg-white/70 px-3 py-2 rounded text-lg font-semibold text-black">
                           Party
@@ -330,12 +317,12 @@ export default function Home() {
                       {/* Gym (bottom-right small card) */}
                       <Link
                         to="/category/gym"
-                        className="relative col-span-3 md:col-span-2 rounded-xl overflow-hidden shadow-sm"
+                        className="relative col-span-3 md:col-span-1 rounded-xl overflow-hidden shadow-sm"
                       >
                         <img
                           src="/gym-dress-style.png"
                           alt="Gym Dress Style"
-                          className="w-full h-60 object-cover"
+                          className="w-full h-60 object-fill"
                         />
                         <div className="absolute left-4 top-4 bg-white/70 px-3 py-2 rounded text-lg font-semibold text-black">
                           Gym
@@ -346,6 +333,7 @@ export default function Home() {
                 </div>
               </section>
             </div>
+            
           </div>
         </>
       )}
