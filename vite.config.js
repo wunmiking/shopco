@@ -1,11 +1,12 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react-swc'
-import tailwindcss from "@tailwindcss/vite";
+// import tailwindcss from "@tailwindcss/vite";
 import path from "path";
 
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [react(), tailwindcss()],
+  plugins: [react()],
+  base: "/ShopCo/",
   resolve: {
     alias: {
       // eslint-disable-next-line no-undef
@@ -23,11 +24,11 @@ export default defineConfig({
         secure: false,
       },
     },
-    allowedHosts: [
-      "localhost",
-      "127.0.0.1",
-      "0.0.0.0",
-      "::1",
-    ],
+    // allowedHosts: [
+    //   "localhost",
+    //   "127.0.0.1",
+    //   "0.0.0.0",
+    //   "::1",
+    // ],
   },
 })
