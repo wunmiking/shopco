@@ -12,4 +12,22 @@ export default defineConfig({
       "@": path.resolve(__dirname, "./src"),
     },
   },
+    server: {
+    host: "0.0.0.0",
+    port: 4800,
+    open: true,
+    proxy: {
+      "/api/v1": {
+        target: "http://localhost:5173",
+        changeOrigin: true,
+        secure: false,
+      },
+    },
+    allowedHosts: [
+      "localhost",
+      "127.0.0.1",
+      "0.0.0.0",
+      "::1",
+    ],
+  },
 })
