@@ -1,5 +1,4 @@
 // src/pages/admin/products/AddProduct.jsx
-import { useForm } from "react-hook";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutation } from "@tanstack/react-query";
 import { toast } from "sonner";
@@ -7,6 +6,7 @@ import { useNavigate } from "react-router";
 import { createProduct } from "@/api/products";
 import { fashionCategories, productSizes, productColors } from "@/config/shopConstants";
 import { productSchema } from "@/utils/dataSchema";
+import { useForm } from "react-hook-form";
 
 export default function AddProduct() {
   const navigate = useNavigate();
