@@ -39,15 +39,7 @@
     <!-- ios specific devices -->
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-    <!-- preload critical css -->
-    <link
-      rel="preload"
-      href="/src/index.css"
-      as="style"
-      onload="this.rel='stylesheet'"
-    />
-    <!-- fallback for browsers if they disable javascript -->
-    <noscript><link rel="stylesheet" href="/src/index.css"></noscript>
+    <!-- CSS is imported by the app entry (main.jsx) — remove manual preload -->
     <title>ShopCo</title>
   </head>
   <body>
